@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 
 export type CatalogCategory = {
   id: string;
@@ -61,6 +61,7 @@ export const formatPrice = (value: number) =>
   }).format(value);
 
 export async function fetchCatalog(): Promise<CatalogData> {
+  const supabase = getSupabase();
   const [categoriesResult, subcategoriesResult, productsResult] = await Promise.all([
     supabase
       .from('product_categories')
@@ -95,6 +96,7 @@ export async function fetchCatalog(): Promise<CatalogData> {
 }
 
 export async function createCustomerOrder(input: CustomerOrderInput): Promise<string> {
+  const supabase = getSupabase();
   const { data, error } = await supabase.rpc('create_customer_order', {
     p_customer_name: input.customerName.trim(),
     p_phone: input.phone.trim(),
