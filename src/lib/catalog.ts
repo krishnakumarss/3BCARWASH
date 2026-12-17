@@ -1,4 +1,5 @@
 import { getSupabase } from '@/lib/supabase';
+import catalogJson from '@/data/products.json';
 
 export type CatalogCategory = {
   id: string;
@@ -61,35 +62,15 @@ export const formatPrice = (value: number) =>
   }).format(value);
 
 export async function fetchCatalog(): Promise<CatalogData> {
-  const supabase = getSupabase();
-  const [categoriesResult, subcategoriesResult, productsResult] = await Promise.all([
-    supabase
-      .from('product_categories')
-      .select('id, name, slug, description, sort_order')
-      .order('sort_order'),
-    supabase
-      .from('product_subcategories')
-      .select('id, category_id, name, slug, description, sort_order')
-      .order('sort_order'),
-    supabase
-      .from('products')
-      .select('id, category_id, subcategory_id, name, slug, description, price, unit_label, image_url, is_featured, sort_order')
-      .order('sort_order'),
-  ]);
+  const categories = catalogJson.categories as CatalogCategory[];
+  const subcategories = catalogJson.subcategories as CatalogSubcategory[];
+  const categoryById = new Map(categories.map((c) => [c.id, c.name]));
+  const subcategoryById = new Map(subcategories.map((s) => [s.id, s.name]));
 
-  if (categoriesResult.error || subcategoriesResult.error || productsResult.error) {
-    throw new Error('Unable to load the product collection.');
-  }
-
-  const categories = (categoriesResult.data ?? []) as CatalogCategory[];
-  const subcategories = (subcategoriesResult.data ?? []) as CatalogSubcategory[];
-  const categoryById = new Map(categories.map((category) => [category.id, category.name]));
-  const subcategoryById = new Map(subcategories.map((subcategory) => [subcategory.id, subcategory.name]));
-
-  const products = ((productsResult.data ?? []) as Omit<CatalogProduct, 'categoryName' | 'subcategoryName'>[]).map((product) => ({
+  const products = (catalogJson.products as Omit<CatalogProduct, 'categoryName' | 'subcategoryName'>[]).map((product) => ({
     ...product,
-    categoryName: categoryById.get(product.category_id) ?? 'Car Wash',
-    subcategoryName: subcategoryById.get(product.subcategory_id) ?? 'Premium Service',
+    categoryName: categoryById.get(product.category_id) ?? '',
+    subcategoryName: subcategoryById.get(product.subcategory_id) ?? '',
   }));
 
   return { categories, subcategories, products };
