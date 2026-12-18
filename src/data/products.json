@@ -98,6 +98,7 @@
       "description": "High-quality car wash shampoo that gently lifts dirt and grime without stripping wax protection.",
       "price": 250,
       "unit_label": "1 Litre",
+      "weight_kg": 1.1,
       "image_url": "https://images.pexels.com/photos/6873191/pexels-photo-6873191.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 1
@@ -111,6 +112,7 @@
       "description": "High-quality car wash shampoo that gently lifts dirt and grime without stripping wax protection.",
       "price": 1150,
       "unit_label": "5 Litres",
+      "weight_kg": 5.3,
       "image_url": "https://images.pexels.com/photos/6873174/pexels-photo-6873174.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 2
@@ -124,6 +126,7 @@
       "description": "Advanced WaveX formula wonder wash for a streak-free, brilliant clean on all car surfaces.",
       "price": 375,
       "unit_label": "1 Litre",
+      "weight_kg": 1.1,
       "image_url": "https://images.pexels.com/photos/6873079/pexels-photo-6873079.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 3
@@ -137,6 +140,7 @@
       "description": "Advanced WaveX formula wonder wash for a streak-free, brilliant clean on all car surfaces.",
       "price": 1725,
       "unit_label": "5 Litres",
+      "weight_kg": 5.3,
       "image_url": "https://images.pexels.com/photos/6873089/pexels-photo-6873089.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 4
@@ -150,6 +154,7 @@
       "description": "WaveX high-foam bleaser produces thick, cling foam that encapsulates and lifts dirt safely.",
       "price": 400,
       "unit_label": "1 Litre",
+      "weight_kg": 1.1,
       "image_url": "https://images.pexels.com/photos/28995189/pexels-photo-28995189.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 5
@@ -163,6 +168,7 @@
       "description": "WaveX high-foam bleaser produces thick, cling foam that encapsulates and lifts dirt safely.",
       "price": 1750,
       "unit_label": "5 Litres",
+      "weight_kg": 5.3,
       "image_url": "https://images.pexels.com/photos/6873175/pexels-photo-6873175.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 6
@@ -176,6 +182,7 @@
       "description": "Two-in-one WaveX formula — cleans and lays down a protective wax coat in a single step.",
       "price": 330,
       "unit_label": "1 Litre",
+      "weight_kg": 1.1,
       "image_url": "https://images.pexels.com/photos/6873178/pexels-photo-6873178.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 7
@@ -189,6 +196,7 @@
       "description": "Two-in-one WaveX formula — cleans and lays down a protective wax coat in a single step.",
       "price": 1972,
       "unit_label": "5 Litres",
+      "weight_kg": 5.3,
       "image_url": "https://images.pexels.com/photos/4870702/pexels-photo-4870702.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 8
@@ -202,6 +210,7 @@
       "description": "Heavy-duty WaveX extreme wash for heavily soiled vehicles and tough road grime.",
       "price": 1350,
       "unit_label": "5 Litres",
+      "weight_kg": 5.3,
       "image_url": "https://images.pexels.com/photos/4870699/pexels-photo-4870699.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 9
@@ -215,6 +224,7 @@
       "description": "Powerful degreaser that cuts through oil, grease and engine bay grime effectively.",
       "price": 300,
       "unit_label": "1 Litre",
+      "weight_kg": 1.0,
       "image_url": "https://images.pexels.com/photos/7565169/pexels-photo-7565169.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 10
@@ -228,6 +238,7 @@
       "description": "Powerful degreaser that cuts through oil, grease and engine bay grime effectively.",
       "price": 1580,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/65623/vehicle-chrome-technology-automobile-65623.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 11
@@ -241,6 +252,7 @@
       "description": "Long-lasting tyre polish that restores deep black shine and protects against cracking.",
       "price": 250,
       "unit_label": "1 Litre",
+      "weight_kg": 1.0,
       "image_url": "https://images.pexels.com/photos/4870693/pexels-photo-4870693.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 12
@@ -254,6 +266,7 @@
       "description": "Long-lasting tyre polish that restores deep black shine and protects against cracking.",
       "price": 1200,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/4870664/pexels-photo-4870664.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 13
@@ -267,6 +280,7 @@
       "description": "WaveX yellow tyre dressing for a wet-look shine with long-lasting protection.",
       "price": 1400,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/6026083/pexels-photo-6026083.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 14
@@ -280,6 +294,7 @@
       "description": "Premium WaveX white tyre polish — ideal for white wall tyres and specialty trims.",
       "price": 650,
       "unit_label": "1 Litre",
+      "weight_kg": 1.0,
       "image_url": "https://images.pexels.com/photos/4674366/pexels-photo-4674366.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 15
@@ -293,6 +308,7 @@
       "description": "Premium WaveX white tyre polish — ideal for white wall tyres and specialty trims.",
       "price": 2700,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/4870674/pexels-photo-4870674.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 16
@@ -306,6 +322,7 @@
       "description": "Dashboard polish that cleans, conditions and adds a UV-protective shine to all interior plastics.",
       "price": 300,
       "unit_label": "1 Litre",
+      "weight_kg": 1.0,
       "image_url": "https://images.pexels.com/photos/6873015/pexels-photo-6873015.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 17
@@ -319,6 +336,7 @@
       "description": "Dashboard polish that cleans, conditions and adds a UV-protective shine to all interior plastics.",
       "price": 1300,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/4218867/pexels-photo-4218867.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 18
@@ -332,6 +350,7 @@
       "description": "Premium WaveX dashboard polish with enhanced fragrance and deep-conditioning formula.",
       "price": 499,
       "unit_label": "1 Litre",
+      "weight_kg": 1.0,
       "image_url": "https://images.pexels.com/photos/7154634/pexels-photo-7154634.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 19
@@ -345,6 +364,7 @@
       "description": "Premium WaveX dashboard polish with enhanced fragrance and deep-conditioning formula.",
       "price": 2500,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/7154632/pexels-photo-7154632.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 20
@@ -358,6 +378,7 @@
       "description": "Professional-grade super wax that bonds to paintwork, delivering a mirror-like finish and months of protection.",
       "price": 1750,
       "unit_label": "5 Litres",
+      "weight_kg": 5.0,
       "image_url": "https://images.pexels.com/photos/14231684/pexels-photo-14231684.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 21
@@ -371,6 +392,7 @@
       "description": "Heavy-duty spray bottle with adjustable nozzle — perfect for applying detailing sprays and quick detailers.",
       "price": 125,
       "unit_label": "500 ml",
+      "weight_kg": 0.15,
       "image_url": "https://images.pexels.com/photos/7154635/pexels-photo-7154635.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 22
@@ -384,6 +406,7 @@
       "description": "Heavy-duty spray bottle with adjustable nozzle — perfect for applying detailing sprays and quick detailers.",
       "price": 175,
       "unit_label": "800 ml",
+      "weight_kg": 0.2,
       "image_url": "https://images.pexels.com/photos/7154638/pexels-photo-7154638.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 23
@@ -397,6 +420,7 @@
       "description": "Compact spray bottle ideal for interior care products and quick spot treatments.",
       "price": 70,
       "unit_label": "350 ml",
+      "weight_kg": 0.1,
       "image_url": "https://images.pexels.com/photos/11139243/pexels-photo-11139243.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 24
@@ -410,6 +434,7 @@
       "description": "Specialised glass cleaning cloth (CM 80/20) — leaves windows streak-free with zero lint.",
       "price": 70,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.05,
       "image_url": "https://images.pexels.com/photos/9462100/pexels-photo-9462100.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 25
@@ -423,6 +448,7 @@
       "description": "Lightweight 250 GSM microfiber towel — ideal for dusting and quick wipe-downs.",
       "price": 70,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.04,
       "image_url": "https://images.pexels.com/photos/11370616/pexels-photo-11370616.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 26
@@ -436,6 +462,7 @@
       "description": "Versatile 350 GSM cloth suitable for drying, polishing and interior detailing.",
       "price": 75,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.056,
       "image_url": "https://images.pexels.com/photos/39562197/pexels-photo-39562197.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 27
@@ -449,6 +476,7 @@
       "description": "Plush 380 GSM towel — great for applying and removing spray wax and quick detailer.",
       "price": 80,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.061,
       "image_url": "https://images.pexels.com/photos/20051443/pexels-photo-20051443.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 28
@@ -462,6 +490,7 @@
       "description": "Popular 400 GSM cloth — a great all-rounder for drying, buffing and interior care.",
       "price": 90,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.064,
       "image_url": "https://images.pexels.com/photos/6872572/pexels-photo-6872572.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 29
@@ -475,6 +504,7 @@
       "description": "Edgeless 400 GSM towel — no seams means zero risk of scratching delicate paintwork.",
       "price": 95,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.064,
       "image_url": "https://images.pexels.com/photos/20051451/pexels-photo-20051451.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 30
@@ -488,6 +518,7 @@
       "description": "Thick 450 GSM edgeless towel — extra plush for safe swirl-free paint polishing.",
       "price": 99,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.072,
       "image_url": "https://images.pexels.com/photos/5233279/pexels-photo-5233279.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 31
@@ -501,6 +532,7 @@
       "description": "Super-absorbent 500 GSM towel — quickly soaks up water from exterior surfaces.",
       "price": 100,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.08,
       "image_url": "https://images.pexels.com/photos/18190570/pexels-photo-18190570.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 32
@@ -514,6 +546,7 @@
       "description": "Premium dual-sided 600 GSM towel — exceptional absorbency for a streak-free dry.",
       "price": 120,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.096,
       "image_url": "https://images.pexels.com/photos/11733651/pexels-photo-11733651.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 33
@@ -527,6 +560,7 @@
       "description": "Long pile 680 GSM towel — the deep fibres pick up residue and swipe off polish cleanly.",
       "price": 130,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.109,
       "image_url": "https://images.pexels.com/photos/6870296/pexels-photo-6870296.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 34
@@ -540,6 +574,7 @@
       "description": "Ultra-thick 1200 GSM twisted loop construction — maximum absorbency for final-stage drying.",
       "price": 300,
       "unit_label": "per piece · 40×40 cm",
+      "weight_kg": 0.192,
       "image_url": "https://images.pexels.com/photos/14542677/pexels-photo-14542677.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 35
@@ -553,6 +588,7 @@
       "description": "Larger 40×60 cm twisted loop 1200 GSM towel — covers more surface per pass for faster drying.",
       "price": 380,
       "unit_label": "per piece · 40×60 cm",
+      "weight_kg": 0.288,
       "image_url": "https://images.pexels.com/photos/20051443/pexels-photo-20051443.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 36
@@ -566,6 +602,7 @@
       "description": "Professional-grade 1600 GSM twisted loop cloth — ultimate softness and water absorption.",
       "price": 480,
       "unit_label": "per piece · 40×60 cm",
+      "weight_kg": 0.384,
       "image_url": "https://images.pexels.com/photos/20051451/pexels-photo-20051451.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 37
@@ -579,6 +616,7 @@
       "description": "Large 50×80 cm twisted loop towel — perfect for drying sedans and SUVs in a few passes.",
       "price": 680,
       "unit_label": "per piece · 50×80 cm",
+      "weight_kg": 0.48,
       "image_url": "https://images.pexels.com/photos/6873079/pexels-photo-6873079.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 38
@@ -592,6 +630,7 @@
       "description": "Jumbo 60×90 cm double-sided twisted loop towel — the professional choice for full-car drying.",
       "price": 899,
       "unit_label": "per piece · 60×90 cm",
+      "weight_kg": 0.648,
       "image_url": "https://images.pexels.com/photos/6873191/pexels-photo-6873191.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 39
@@ -605,6 +644,7 @@
       "description": "5-piece blue-handle detailing brush set — mixed bristle types for vents, wheels and trim.",
       "price": 751,
       "unit_label": "5-piece set",
+      "weight_kg": 0.3,
       "image_url": "https://images.pexels.com/photos/6872147/pexels-photo-6872147.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": true,
       "sort_order": 40
@@ -618,6 +658,7 @@
       "description": "4-piece red-handle detailing brush set with varied bristle heads for thorough interior detailing.",
       "price": 610,
       "unit_label": "4-piece set",
+      "weight_kg": 0.24,
       "image_url": "https://images.pexels.com/photos/6872140/pexels-photo-6872140.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 41
@@ -631,6 +672,7 @@
       "description": "4-piece orange-handle brush set — compact bristle heads ideal for crevices and tight spots.",
       "price": 568,
       "unit_label": "4-piece set",
+      "weight_kg": 0.22,
       "image_url": "https://images.pexels.com/photos/6873020/pexels-photo-6873020.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 42
@@ -644,6 +686,7 @@
       "description": "3-piece blue-handle brush set with drill-attachment capability — versatile for deeper cleaning.",
       "price": 530,
       "unit_label": "3-piece set",
+      "weight_kg": 0.2,
       "image_url": "https://images.pexels.com/photos/30589155/pexels-photo-30589155.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 43
@@ -657,6 +700,7 @@
       "description": "5-piece yellow foam applicator brush set — perfect for spreading tyre polish and dressing evenly.",
       "price": 470,
       "unit_label": "5-piece set",
+      "weight_kg": 0.25,
       "image_url": "https://images.pexels.com/photos/4870674/pexels-photo-4870674.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 44
@@ -670,6 +714,7 @@
       "description": "5-piece yellow-handle natural bristle brush set — gentle on paint yet effective on dirt.",
       "price": 485,
       "unit_label": "5-piece set",
+      "weight_kg": 0.28,
       "image_url": "https://images.pexels.com/photos/5233285/pexels-photo-5233285.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 45
@@ -683,6 +728,7 @@
       "description": "2-piece slim black detailing brush set — ideal for narrow gaps, grilles and logos.",
       "price": 320,
       "unit_label": "2-piece set",
+      "weight_kg": 0.12,
       "image_url": "https://images.pexels.com/photos/7540410/pexels-photo-7540410.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 46
@@ -696,6 +742,7 @@
       "description": "4-piece wooden handle natural bristle set — classic tools for interior dusting and trim work.",
       "price": 315,
       "unit_label": "4-piece set",
+      "weight_kg": 0.3,
       "image_url": "https://images.pexels.com/photos/16423024/pexels-photo-16423024.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 47
@@ -709,6 +756,7 @@
       "description": "3-piece compact black brush set — mixed natural and synthetic bristles for a thorough clean.",
       "price": 270,
       "unit_label": "3-piece set",
+      "weight_kg": 0.18,
       "image_url": "https://images.pexels.com/photos/6872572/pexels-photo-6872572.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 48
@@ -722,6 +770,7 @@
       "description": "3-piece grey-handle entry brush set — good starter kit for interior vents and seating.",
       "price": 220,
       "unit_label": "3-piece set",
+      "weight_kg": 0.16,
       "image_url": "https://images.pexels.com/photos/4870699/pexels-photo-4870699.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 49
@@ -735,6 +784,7 @@
       "description": "4-piece black-handle brush set — slim round heads for cleaning AC vents and instrument panels.",
       "price": 240,
       "unit_label": "4-piece set",
+      "weight_kg": 0.2,
       "image_url": "https://images.pexels.com/photos/4218867/pexels-photo-4218867.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 50
@@ -748,6 +798,7 @@
       "description": "Single large flat brush with a wide, dense head for carpet cleaning and large surface scrubbing.",
       "price": 410,
       "unit_label": "single piece",
+      "weight_kg": 0.18,
       "image_url": "https://images.pexels.com/photos/5233279/pexels-photo-5233279.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
       "is_featured": false,
       "sort_order": 51

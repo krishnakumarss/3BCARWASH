@@ -4,46 +4,42 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import CartDrawer from '@/components/CartDrawer';
-import { fetchCatalog } from '@/lib/catalog';
+import { fetchCatalog, loadCartFromSession, saveCartToSession } from '@/lib/catalog';
 import type { CatalogData, CatalogProduct, CartItem } from '@/lib/catalog';
 import { Reveal } from '@/components/Reveal';
 
 export default function ProductsPage() {
   const [catalog, setCatalog] = useState<CatalogData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [categorySlug, setCategorySlug] = useState('all');
   const [subcategorySlug, setSubcategorySlug] = useState('all');
   const [search, setSearch] = useState('');
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(() => loadCartFromSession());
   const [cartOpen, setCartOpen] = useState(false);
 
-  const loadCatalog = () => {
-    setLoading(true);
-    setError('');
-    fetchCatalog()
-      .then(setCatalog)
-      .catch(() => setError('The product collection could not load right now. Please try again.'))
-      .finally(() => setLoading(false));
-  };
-
   useEffect(() => {
-    loadCatalog();
+    fetchCatalog().then(setCatalog).finally(() => setLoading(false));
   }, []);
 
-  const selectedCategory = catalog?.categories.find((category) => category.slug === categorySlug);
+  // Persist cart to sessionStorage on every change
+  useEffect(() => {
+    saveCartToSession(cart);
+  }, [cart]);
+
+  const selectedCategory = catalog?.categories.find((c) => c.slug === categorySlug);
   const availableSubcategories = useMemo(
-    () => catalog?.subcategories.filter((subcategory) => !selectedCategory || subcategory.category_id === selectedCategory.id) ?? [],
+    () => catalog?.subcategories.filter((s) => !selectedCategory || s.category_id === selectedCategory.id) ?? [],
     [catalog, selectedCategory]
   );
+
   const visibleProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return (catalog?.products ?? []).filter((product) => {
-      const matchesCategory = categorySlug === 'all' || product.category_id === selectedCategory?.id;
-      const selectedSubcategory = catalog?.subcategories.find((subcategory) => subcategory.slug === subcategorySlug);
-      const matchesSubcategory = subcategorySlug === 'all' || product.subcategory_id === selectedSubcategory?.id;
-      const matchesSearch = !query || `${product.name} ${product.description} ${product.categoryName} ${product.subcategoryName}`.toLowerCase().includes(query);
-      return matchesCategory && matchesSubcategory && matchesSearch;
+    return (catalog?.products ?? []).filter((p) => {
+      const matchesCategory = categorySlug === 'all' || p.category_id === selectedCategory?.id;
+      const selectedSub = catalog?.subcategories.find((s) => s.slug === subcategorySlug);
+      const matchesSub = subcategorySlug === 'all' || p.subcategory_id === selectedSub?.id;
+      const matchesSearch = !query || `${p.name} ${p.description} ${p.categoryName} ${p.subcategoryName}`.toLowerCase().includes(query);
+      return matchesCategory && matchesSub && matchesSearch;
     });
   }, [catalog, categorySlug, search, selectedCategory, subcategorySlug]);
 
@@ -52,7 +48,11 @@ export default function ProductsPage() {
   const addToCart = (product: CatalogProduct) => {
     setCart((current) => {
       const existing = current.find((item) => item.product.id === product.id);
-      if (existing) return current.map((item) => item.product.id === product.id ? { ...item, quantity: Math.min(item.quantity + 1, 20) } : item);
+      if (existing) {
+        return current.map((item) =>
+          item.product.id === product.id ? { ...item, quantity: Math.min(item.quantity + 1, 20) } : item
+        );
+      }
       return [...current, { product, quantity: 1 }];
     });
     setCartOpen(true);
@@ -61,61 +61,150 @@ export default function ProductsPage() {
   const changeQuantity = (productId: string, quantity: number) => {
     if (quantity < 1) {
       setCart((current) => current.filter((item) => item.product.id !== productId));
-      return;
+    } else {
+      setCart((current) =>
+        current.map((item) =>
+          item.product.id === productId ? { ...item, quantity: Math.min(quantity, 20) } : item
+        )
+      );
     }
-    setCart((current) => current.map((item) => item.product.id === productId ? { ...item, quantity: Math.min(quantity, 20) } : item));
   };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-ink font-body text-mist">
       <Navbar />
       <main className="pt-[72px]">
-        <section className="relative overflow-hidden pb-14 pt-20 lg:pb-20 lg:pt-28">
-          <div className="absolute left-[10%] top-0 h-80 w-80 rounded-full bg-gold-500/10 blur-[130px]" />
-          <div className="absolute right-[8%] top-1/3 h-96 w-96 rounded-full bg-gold-600/8 blur-[150px]" />
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Hero */}
+        <section className="relative overflow-hidden pb-10 pt-16 lg:pb-14 lg:pt-24">
+          <div className="absolute left-[10%] top-0 h-72 w-72 rounded-full bg-gold-500/8 blur-[120px]" />
+          <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-500"><Sparkles className="h-4 w-4" />3B Collection</span>
-              <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-mist sm:text-5xl lg:text-6xl">Choose the right care for <span className="gold-text">your car.</span></h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">Browse the original 3B Car Wash service collection, choose the care your vehicle needs, and send your complete booking request straight to WhatsApp.</p>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-500">
+                <Sparkles className="h-3.5 w-3.5" />3B Collection
+              </span>
+              <h1 className="mt-4 max-w-2xl font-display text-3xl font-bold leading-tight text-mist sm:text-4xl lg:text-5xl">
+                Choose the right care for <span className="gold-text">your car.</span>
+              </h1>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                Browse our full range of car care products. Add to cart, fill your details, and send your order directly on WhatsApp.
+              </p>
             </Reveal>
 
-            <div className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-center gap-3 text-sm text-muted"><SlidersHorizontal className="h-4 w-4 text-gold-500" /><span>{visibleProducts.length} services available</span></div>
-              <button type="button" onClick={() => setCartOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 px-5 py-3 text-sm font-semibold text-ink shadow-[0_8px_26px_rgba(201,164,92,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_34px_rgba(201,164,92,0.45)]"><ShoppingBag className="h-4 w-4" /> Cart {cartCount > 0 && <span className="rounded-full bg-ink/20 px-2 py-0.5 text-xs">{cartCount}</span>}</button>
+            <div className="mt-8 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-xs text-muted">
+                <SlidersHorizontal className="h-3.5 w-3.5 text-gold-500" />
+                <span>{loading ? '…' : visibleProducts.length} products</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 px-4 py-2.5 text-xs font-semibold text-ink shadow-[0_6px_20px_rgba(201,164,92,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(201,164,92,0.45)]"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" />
+                Cart
+                {cartCount > 0 && (
+                  <span className="rounded-full bg-ink/25 px-1.5 py-0.5 text-[10px] font-bold">{cartCount}</span>
+                )}
+              </button>
             </div>
           </div>
         </section>
 
-        <section className="relative bg-panel/60 py-12 lg:py-16">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between lg:p-5">
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => { setCategorySlug('all'); setSubcategorySlug('all'); }} className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${categorySlug === 'all' ? 'bg-gold-500 text-ink' : 'border border-white/10 bg-white/5 text-muted hover:border-gold-500/40 hover:text-mist'}`}>All Products</button>
-                {catalog?.categories.map((category) => <button key={category.id} type="button" onClick={() => { setCategorySlug(category.slug); setSubcategorySlug('all'); }} className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${categorySlug === category.slug ? 'bg-gold-500 text-ink' : 'border border-white/10 bg-white/5 text-muted hover:border-gold-500/40 hover:text-mist'}`}>{category.name}</button>)}
+        {/* Filter bar */}
+        <section className="sticky top-[72px] z-30 border-b border-white/8 bg-ink/95 backdrop-blur-xl">
+          <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+              {/* Categories */}
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => { setCategorySlug('all'); setSubcategorySlug('all'); }}
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${categorySlug === 'all' ? 'bg-gold-500 text-ink' : 'border border-white/10 bg-white/5 text-muted hover:border-gold-500/40 hover:text-mist'}`}
+                >
+                  All
+                </button>
+                {catalog?.categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => { setCategorySlug(cat.slug); setSubcategorySlug('all'); }}
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${categorySlug === cat.slug ? 'bg-gold-500 text-ink' : 'border border-white/10 bg-white/5 text-muted hover:border-gold-500/40 hover:text-mist'}`}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
               </div>
-              <label className="relative block lg:w-72">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search services" className="w-full rounded-full border border-white/10 bg-ink/70 py-2.5 pl-11 pr-4 text-sm text-mist outline-none placeholder:text-muted/70 focus:border-gold-500/60" />
+              {/* Search */}
+              <label className="relative block sm:w-56">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search products…"
+                  className="w-full rounded-full border border-white/10 bg-ink/70 py-2 pl-9 pr-4 text-xs text-mist outline-none placeholder:text-muted/60 focus:border-gold-500/60"
+                />
               </label>
             </div>
-
+            {/* Subcategories */}
             {selectedCategory && availableSubcategories.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
-                <button type="button" onClick={() => setSubcategorySlug('all')} className={`rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${subcategorySlug === 'all' ? 'border-gold-500/50 bg-gold-500/10 text-gold-300' : 'border-white/10 text-muted hover:border-gold-500/30 hover:text-mist'}`}>All {selectedCategory.name}</button>
-                {availableSubcategories.map((subcategory) => <button key={subcategory.id} type="button" onClick={() => setSubcategorySlug(subcategory.slug)} className={`rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${subcategorySlug === subcategory.slug ? 'border-gold-500/50 bg-gold-500/10 text-gold-300' : 'border-white/10 text-muted hover:border-gold-500/30 hover:text-mist'}`}>{subcategory.name}</button>)}
+              <div className="flex flex-wrap gap-1.5 pb-3">
+                <button
+                  type="button"
+                  onClick={() => setSubcategorySlug('all')}
+                  className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${subcategorySlug === 'all' ? 'border-gold-500/50 bg-gold-500/10 text-gold-300' : 'border-white/10 text-muted hover:text-mist'}`}
+                >
+                  All {selectedCategory.name}
+                </button>
+                {availableSubcategories.map((sub) => (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => setSubcategorySlug(sub.slug)}
+                    className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${subcategorySlug === sub.slug ? 'border-gold-500/50 bg-gold-500/10 text-gold-300' : 'border-white/10 text-muted hover:text-mist'}`}
+                  >
+                    {sub.name}
+                  </button>
+                ))}
               </div>
             )}
-
-            {loading && <div className="grid gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-3"><div className="h-[27rem] animate-pulse rounded-[1.75rem] bg-white/5" /><div className="h-[27rem] animate-pulse rounded-[1.75rem] bg-white/5" /><div className="h-[27rem] animate-pulse rounded-[1.75rem] bg-white/5" /></div>}
-            {error && <div className="mt-10 rounded-3xl border border-red-300/20 bg-red-300/10 p-8 text-center"><p className="text-sm text-red-100">{error}</p><button type="button" onClick={loadCatalog} className="mt-4 rounded-full border border-red-200/30 px-5 py-2 text-sm font-semibold text-red-100 hover:bg-red-200/10">Try again</button></div>}
-            {!loading && !error && visibleProducts.length === 0 && <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-12 text-center"><h2 className="font-display text-2xl font-semibold text-mist">No matching services</h2><p className="mt-2 text-sm text-muted">Try another category or clear your search.</p></div>}
-            {!loading && !error && visibleProducts.length > 0 && <div className="grid gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-3">{visibleProducts.map((product, index) => <Reveal key={product.id} delay={0.06 * index}><ProductCard product={product} onAdd={addToCart} /></Reveal>)}</div>}
           </div>
+        </section>
+
+        {/* Product grid */}
+        <section className="mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:px-8">
+          {loading && (
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <div key={i} className="aspect-[3/4] animate-pulse rounded-xl bg-white/5" />
+              ))}
+            </div>
+          )}
+          {!loading && visibleProducts.length === 0 && (
+            <div className="flex min-h-64 flex-col items-center justify-center text-center">
+              <h2 className="font-display text-xl font-semibold text-mist">No products found</h2>
+              <p className="mt-2 text-sm text-muted">Try another category or clear your search.</p>
+            </div>
+          )}
+          {!loading && visibleProducts.length > 0 && (
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {visibleProducts.map((product, index) => (
+                <Reveal key={product.id} delay={0.03 * Math.min(index, 15)}>
+                  <ProductCard product={product} onAdd={addToCart} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </section>
       </main>
       <Footer />
-      <CartDrawer open={cartOpen} items={cart} onClose={() => setCartOpen(false)} onChangeQuantity={changeQuantity} onRemove={(productId) => changeQuantity(productId, 0)} onSubmitted={() => { setCart([]); setCartOpen(false); }} />
+      <CartDrawer
+        open={cartOpen}
+        items={cart}
+        onClose={() => setCartOpen(false)}
+        onChangeQuantity={changeQuantity}
+        onRemove={(id) => changeQuantity(id, 0)}
+        onSubmitted={() => { setCart([]); setCartOpen(false); }}
+      />
     </div>
   );
 }

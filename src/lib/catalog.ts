@@ -1,4 +1,3 @@
-import { getSupabase } from '@/lib/supabase';
 import catalogJson from '@/data/products.json';
 
 export type CatalogCategory = {
@@ -27,6 +26,7 @@ export type CatalogProduct = {
   description: string;
   price: number;
   unit_label: string;
+  weight_kg: number;
   image_url: string;
   is_featured: boolean;
   sort_order: number;
@@ -45,14 +45,8 @@ export type CartItem = {
   quantity: number;
 };
 
-export type CustomerOrderInput = {
-  customerName: string;
-  phone: string;
-  email: string;
-  address: string;
-  notes: string;
-  items: CartItem[];
-};
+export const DELIVERY_RATE_PER_KG = 50;
+export const CART_SESSION_KEY = '3b_cart';
 
 export const formatPrice = (value: number) =>
   new Intl.NumberFormat('en-IN', {
@@ -60,6 +54,37 @@ export const formatPrice = (value: number) =>
     currency: 'INR',
     maximumFractionDigits: 0,
   }).format(value);
+
+export function calcDelivery(items: CartItem[]): number {
+  const totalKg = items.reduce((sum, item) => sum + item.product.weight_kg * item.quantity, 0);
+  return Math.ceil(totalKg * DELIVERY_RATE_PER_KG);
+}
+
+export function saveCartToSession(items: CartItem[]): void {
+  try {
+    sessionStorage.setItem(CART_SESSION_KEY, JSON.stringify(items));
+  } catch {
+    // sessionStorage unavailable — silently ignore
+  }
+}
+
+export function loadCartFromSession(): CartItem[] {
+  try {
+    const raw = sessionStorage.getItem(CART_SESSION_KEY);
+    if (!raw) return [];
+    return JSON.parse(raw) as CartItem[];
+  } catch {
+    return [];
+  }
+}
+
+export function clearCartSession(): void {
+  try {
+    sessionStorage.removeItem(CART_SESSION_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 export async function fetchCatalog(): Promise<CatalogData> {
   const categories = catalogJson.categories as CatalogCategory[];
@@ -74,25 +99,4 @@ export async function fetchCatalog(): Promise<CatalogData> {
   }));
 
   return { categories, subcategories, products };
-}
-
-export async function createCustomerOrder(input: CustomerOrderInput): Promise<string> {
-  const supabase = getSupabase();
-  const { data, error } = await supabase.rpc('create_customer_order', {
-    p_customer_name: input.customerName.trim(),
-    p_phone: input.phone.trim(),
-    p_email: input.email.trim(),
-    p_address: input.address.trim(),
-    p_notes: input.notes.trim(),
-    p_items: input.items.map(({ product, quantity }) => ({
-      product_id: product.id,
-      quantity,
-    })),
-  });
-
-  if (error || typeof data !== 'string') {
-    throw new Error('We could not save your booking. Please try again.');
-  }
-
-  return data;
 }
