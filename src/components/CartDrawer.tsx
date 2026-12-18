@@ -28,9 +28,12 @@ function validate(form: FormState) {
   const errors: Partial<Record<keyof FormState, string>> = {};
   if (form.name.trim().length < 2) errors.name = 'Please enter your name.';
   if (!/^[+\d][\d\s()-]{6,}$/.test(form.phone.trim())) errors.phone = 'Please enter a valid phone number.';
-  if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+  if (!form.email.trim()) {
+    errors.email = 'Please enter your email address.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
     errors.email = 'Please enter a valid email address.';
   }
+  if (form.address.trim().length < 5) errors.address = 'Please enter your full delivery address.';
   return errors;
 }
 
@@ -97,8 +100,8 @@ export default function CartDrawer({
         '',
         `Name: ${form.name.trim()}`,
         `Phone: ${form.phone.trim()}`,
-        form.email.trim() ? `Email: ${form.email.trim()}` : '',
-        form.address.trim() ? `Address: ${form.address.trim()}` : '',
+        `Email: ${form.email.trim()}`,
+        `Address: ${form.address.trim()}`,
         form.notes.trim() ? `Notes: ${form.notes.trim()}` : '',
       ]
         .filter(Boolean)
@@ -193,7 +196,7 @@ export default function CartDrawer({
               <form onSubmit={submit} noValidate className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">Order details</p>
-                  <p className="mt-2 text-sm text-muted">Share your contact details and we will open WhatsApp with your selected products ready to send.</p>
+                  <p className="mt-2 text-sm text-muted">Share your contact and delivery details and we will open WhatsApp with your selected products ready to send.</p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Name
@@ -205,12 +208,13 @@ export default function CartDrawer({
                     {errors.phone && <span className="mt-1 block text-xs normal-case tracking-normal text-red-300">{errors.phone}</span>}
                   </label>
                 </div>
-                <label className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Email <span className="normal-case tracking-normal text-muted/60">(optional)</span>
+                <label className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Email
                   <input aria-label="Email" type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" className={`mt-2 ${inputClass(!!errors.email)}`} />
                   {errors.email && <span className="mt-1 block text-xs normal-case tracking-normal text-red-300">{errors.email}</span>}
                 </label>
-                <label className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Address <span className="normal-case tracking-normal text-muted/60">(optional)</span>
-                  <input aria-label="Address" value={form.address} onChange={set('address')} placeholder="Delivery address" className="mt-2 w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-sm text-mist placeholder:text-muted/60 outline-none transition-colors focus:border-gold-500/70" />
+                <label className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Address
+                  <input aria-label="Address" value={form.address} onChange={set('address')} placeholder="Delivery address" className={`mt-2 ${inputClass(!!errors.address)}`} />
+                  {errors.address && <span className="mt-1 block text-xs normal-case tracking-normal text-red-300">{errors.address}</span>}
                 </label>
                 <label className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Notes <span className="normal-case tracking-normal text-muted/60">(optional)</span>
                   <textarea aria-label="Notes" rows={3} value={form.notes} onChange={set('notes')} placeholder="Anything we should know?" className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-sm text-mist placeholder:text-muted/60 outline-none transition-colors focus:border-gold-500/70" />
