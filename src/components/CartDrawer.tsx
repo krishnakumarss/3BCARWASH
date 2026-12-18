@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AlertCircle, Minus, Plus, Scale, Send, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
-import { calcDelivery, DELIVERY_RATE_PER_KG, formatPrice, clearCartSession } from '@/lib/catalog';
+import { calcDelivery, DELIVERY_RATE_PER_KG, MIN_DELIVERY_FEE, formatPrice, clearCartSession } from '@/lib/catalog';
 import type { CartItem } from '@/lib/catalog';
 import { site } from '@/config/site';
 
@@ -95,7 +95,7 @@ export default function CartDrawer({
         '',
         `Subtotal: ${formatPrice(subtotal)}`,
         `Total weight: ${formatWeight(items.reduce((sum, item) => sum + item.product.weight_kg * item.quantity, 0))}`,
-        `Delivery (${DELIVERY_RATE_PER_KG}/kg): ${formatPrice(delivery)}`,
+        `Delivery (${DELIVERY_RATE_PER_KG}/kg, min ${formatPrice(MIN_DELIVERY_FEE)}): ${formatPrice(delivery)}`,
         `Grand total: ${formatPrice(grandTotal)}`,
         '',
         `Name: ${form.name.trim()}`,
@@ -182,7 +182,7 @@ export default function CartDrawer({
                     <span className="text-mist">{formatWeight(items.reduce((sum, item) => sum + item.product.weight_kg * item.quantity, 0))}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="flex items-center gap-2 text-muted"><Truck className="h-4 w-4" />Delivery ({DELIVERY_RATE_PER_KG}/kg)</span>
+                    <span className="flex items-center gap-2 text-muted"><Truck className="h-4 w-4" />Delivery ({DELIVERY_RATE_PER_KG}/kg, min {formatPrice(MIN_DELIVERY_FEE)})</span>
                     <span className="text-mist">{formatPrice(delivery)}</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-3">
@@ -190,7 +190,7 @@ export default function CartDrawer({
                     <span className="font-display text-2xl font-bold text-gold-400">{formatPrice(grandTotal)}</span>
                   </div>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted">Delivery is charged at ₹{DELIVERY_RATE_PER_KG} per kg of product weight. We will confirm everything on WhatsApp.</p>
+                <p className="mt-3 text-xs leading-relaxed text-muted">Delivery is charged at ₹{DELIVERY_RATE_PER_KG} per kg of product weight, with a minimum of {formatPrice(MIN_DELIVERY_FEE)} per order. We will confirm everything on WhatsApp.</p>
               </div>
 
               <form onSubmit={submit} noValidate className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6">

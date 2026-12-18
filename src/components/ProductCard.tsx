@@ -46,7 +46,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
         {/* Weight badge */}
         <div className="flex items-center gap-1 text-[10px] text-muted/70">
           <Weight className="h-3 w-3 shrink-0" />
-          <span>{weightLabel} · ₹{Math.ceil(product.weight_kg * 50)}/pc delivery</span>
+          <span>{weightLabel} · ₹{Math.max(50, Math.ceil(product.weight_kg * 50))} delivery</span>
         </div>
 
         {/* Price + Add */}

@@ -46,6 +46,7 @@ export type CartItem = {
 };
 
 export const DELIVERY_RATE_PER_KG = 50;
+export const MIN_DELIVERY_FEE = 50;
 export const CART_SESSION_KEY = '3b_cart';
 
 export const formatPrice = (value: number) =>
@@ -56,8 +57,9 @@ export const formatPrice = (value: number) =>
   }).format(value);
 
 export function calcDelivery(items: CartItem[]): number {
+  if (items.length === 0) return 0;
   const totalKg = items.reduce((sum, item) => sum + item.product.weight_kg * item.quantity, 0);
-  return Math.ceil(totalKg * DELIVERY_RATE_PER_KG);
+  return Math.max(MIN_DELIVERY_FEE, Math.ceil(totalKg * DELIVERY_RATE_PER_KG));
 }
 
 export function saveCartToSession(items: CartItem[]): void {
